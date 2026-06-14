@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Book Rental - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Online Book Rental System</h1>
+        <p class="subtitle">Please fill in the form to rent a book</p>
+
+        <form action="receiver.asp" method="post">
+
+            <label for="firstname">First Name</label>
+            <input type="text" id="firstname" name="firstname"
+                   minlength="2" pattern="[A-Za-z\u00C0-\u017F ]{2,}"
+                   title="At least 2 letters, letters only"
+                   required>
+
+            <label for="lastname">Last Name</label>
+            <input type="text" id="lastname" name="lastname"
+                   minlength="2" pattern="[A-Za-z\u00C0-\u017F ]{2,}"
+                   title="At least 2 letters, letters only"
+                   required>
+
+            <label for="phone">Telephone Number</label>
+            <input type="tel" id="phone" name="phone"
+                   pattern="[0-9]{11}" maxlength="11"
+                   title="Phone number must be exactly 11 digits"
+                   placeholder="11 digits, e.g. 05xxxxxxxxx"
+                   required>
+
+            <label for="email">E-mail Address</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="book">Select a Book (daily rental price)</label>
+            <select id="book" name="book" required>
+                <option value="">-- Choose a book --</option>
+                <option value="Don Quixote|2">Don Quixote ($2 / day)</option>
+                <option value="Pride and Prejudice|1.5">Pride and Prejudice ($1.5 / day)</option>
+                <option value="The Great Gatsby|2.5">The Great Gatsby ($2.5 / day)</option>
+                <option value="Harry Potter and the Philosopher's Stone|1">Harry Potter and the Philosopher's Stone ($1 / day)</option>
+                <option value="The Lord of the Rings|3">The Lord of the Rings ($3 / day)</option>
+            </select>
+
+            <label for="days">Rental Duration</label>
+            <select id="days" name="days" required>
+                <option value="">-- Choose duration --</option>
+                <option value="10">10 days</option>
+                <option value="15">15 days</option>
+                <option value="20">20 days</option>
+            </select>
+
+            <label>Are you a student?</label>
+            <div class="radio-group">
+                <label><input type="radio" name="student" value="yes" required> Yes (10% discount)</label>
+                <label><input type="radio" name="student" value="no"> No (5% discount)</label>
+            </div>
+
+            <button type="submit" class="btn">Calculate</button>
+        </form>
+    </div>
+</body>
+</html>
